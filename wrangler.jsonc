@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nagic-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "secrets": { "required": ["NAGIC_RELAY_TOKEN"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROUTES", "class_name": "RelayRoute" },
+      { "name": "VAULTS", "class_name": "CompanionVault" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RelayRoute", "CompanionVault"] }],
+}

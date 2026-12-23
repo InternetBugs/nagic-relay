@@ -1,0 +1,23 @@
+{
+  "name": "nagic-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler types && tsc --noEmit",
+    "test": "node --test test/relay.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "wrangler": "4.176.0",
+    "ws": "8.23.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "NAGIC_RELAY_TOKEN": {
+        "description": "Create a random secret of at least 32 characters. Paste the same value into the relay access token field on each NagiCode host."
+      }
+    }
+  }
+}
